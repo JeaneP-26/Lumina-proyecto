@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicia sesión en Lumina, la galería segura de imágenes institucionales de la UIDE.">
+  <title>Lumina · Inicio de sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-lumina.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="login">
+  <div class="circulo c1"></div>
+  <div class="circulo c2"></div>
+  <div class="circulo c3"></div>
+  <div class="circulo c4"></div>
+  <div class="circulo c5"></div>
+  <div class="circulo c6"></div>
+  <div class="circulo c7"></div>
+
+  <main>
+    <header class="marca">
+      <h1><img src="assets/logo-lumina.png" alt="" width="77" height="90"> LUMINA</h1>
+      <p class="slogan">Cada cosa en su lugar</p>
+      <p class="sub">INICIO DE SESIÓN | ACCESO</p>
+    </header>
+
+    <form class="tarjeta-login" id="form_login">
+      <h2>ACCEDER A TU CUENTA</h2>
+
+      <label for="correo">Correo electrónico</label>
+      <p class="campo">
+        <img src="assets/iconos/perfil-verde.svg" alt="" width="18" height="18">
+        <input type="email" id="correo" placeholder="ejemplo@uide.edu.ec" required>
+      </p>
+
+      <label for="clave">Contraseña</label>
+      <p class="campo">
+        <img src="assets/iconos/candado-verde.svg" alt="" width="18" height="18">
+        <input type="password" id="clave" placeholder="••••••••" required>
+      </p>
+
+      <p class="mensaje" id="mensaje"></p>
+
+      <button type="submit" class="boton-ingresar">INGRESAR</button>
+
+      <p class="crear">¿No tienes cuenta u olvidaste tu contraseña? Pídelo al personal de TI de la UIDE.</p>
+    </form>
+
+    <footer>© 2026 Lumina · UIDE · <a href="politica.html">Política de privacidad y uso de imágenes</a></footer>
+  </main>
+
+<script>
+  const api = "http://localhost:8000";
+
+  localStorage.removeItem("usuario");
+
+  const mensaje = document.getElementById("mensaje");
+
+  document.getElementById("form_login").addEventListener("submit", (evento) => {
+
+    evento.preventDefault();
+
+    const datos = {
+      correo: document.getElementById("correo").value,
+      clave: document.getElementById("clave").value,
+    };
+
+    fetch(api + "/usuarios/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    })
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          mensaje.textContent = respuesta.detail;
+          return;
+        }
+
+        localStorage.setItem("usuario", JSON.stringify(respuesta));
+        window.location.href = "galeria.html";
+      })
+      .catch(() => {
+        mensaje.textContent = "No se pudo conectar con la API. ¿Está prendida?";
+      });
+  });
+</script>
+</body>
+</html>

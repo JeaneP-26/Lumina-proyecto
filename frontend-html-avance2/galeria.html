@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galería de imágenes institucionales de Lumina, filtradas por categoría.">
+  <title>Lumina · Galería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-lumina.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="app">
+  <aside class="menu">
+    <a href="galeria.html" class="logo"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <nav aria-label="Menú principal">
+      <a href="galeria.html" class="activa"><img src="assets/iconos/galeria-fucsia.svg" alt="" width="20" height="20"> Galería</a>
+      <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir imagen</a>
+      <a href="usuarios.html" class="solo_admin"><img src="assets/iconos/usuarios-oscuro.svg" alt="" width="20" height="20"> Usuarios</a>
+      <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+      <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Cerrar sesión</a>
+    </nav>
+    <p class="info"><strong>Imágenes protegidas</strong> Tus fotos se guardan cifradas en la nube y solo las ve personal de la UIDE.</p>
+  </aside>
+
+  <header class="barra">
+    <button class="boton-menu" aria-label="Abrir menú"><img src="assets/iconos/menu-blanco.svg" alt="" width="18" height="18"></button>
+    <a href="galeria.html" class="logo logo-movil"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <form class="buscador" role="search" action="galeria.html">
+      <img src="assets/iconos/buscar-gris.svg" alt="" width="18" height="18">
+      <input type="search" id="buscar" name="buscar" placeholder="Buscar imágenes por título o descripción..." aria-label="Buscar imágenes">
+    </form>
+    <button class="campana" aria-label="Notificaciones"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"></button>
+    <p class="perfil"><span id="perfil_nombre"></span> <small id="perfil_rol"></small></p>
+    <span class="avatar" id="perfil_avatar"></span>
+  </header>
+
+  <main class="contenido">
+    <header class="encabezado">
+      <h1>Galería <small id="contador">Cargando imágenes...</small></h1>
+      <button type="button" class="boton borde solo_admin" id="boton_carpeta"><img src="assets/iconos/mas-fucsia.svg" alt="" width="16" height="16"> Nueva carpeta</button>
+      <a href="registro.html" class="boton solo_editor"><img src="assets/iconos/mas-blanco.svg" alt="" width="16" height="16"> Subir imagen</a>
+    </header>
+
+    <section class="filtros" aria-label="Filtros">
+      <button class="chip activa">Todas</button>
+      <button class="chip">Académico</button>
+      <button class="chip">Eventos</button>
+      <button class="chip">Proyectos</button>
+      <button class="chip">Vinculación</button>
+      <select id="carpeta" aria-label="Carpeta">
+        <option value="0">Todas las carpetas</option>
+      </select>
+      <select id="estado" class="solo_admin" aria-label="Estado">
+        <option value="publicada">Publicadas</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="oculta">Ocultas</option>
+        <option value="papelera">Papelera</option>
+      </select>
+      <select id="orden" aria-label="Ordenar imágenes">
+        <option value="nuevas">Más recientes</option>
+        <option value="antiguas">Más antiguas</option>
+      </select>
+    </section>
+
+    <section class="cuadricula" id="cuadricula" aria-label="Imágenes"></section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Lumina · Galería Cloud Segura</p>
+    <a href="politica.html">Política de privacidad y uso de imágenes</a>
+  </footer>
+
+  <nav class="nav-movil" aria-label="Menú del celular">
+    <a href="galeria.html" class="activa"><img src="assets/iconos/galeria-fucsia.svg" alt="" width="20" height="20"> Galería</a>
+    <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir</a>
+    <a href="usuarios.html" class="solo_admin"><img src="assets/iconos/usuarios-oscuro.svg" alt="" width="20" height="20"> Usuarios</a>
+    <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+    <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Salir</a>
+  </nav>
+
+<script src="sesion.js"></script>
+<script>
+  const cuadricula = document.getElementById("cuadricula");
+  const contador = document.getElementById("contador");
+  const buscar = document.getElementById("buscar");
+  const orden = document.getElementById("orden");
+  const carpeta = document.getElementById("carpeta");
+  const estado = document.getElementById("estado");
+
+
+  let categoriaActual = "";
+
+  const parametros = new URLSearchParams(window.location.search);
+  if (parametros.get("buscar") != null) {
+    buscar.value = parametros.get("buscar");
+  }
+
+  function cargarImagenes() {
+    fetch(api + "/imagenes/?usuario_id=" + usuario.id + "&categoria=" + categoriaActual + "&buscar=" + buscar.value + "&estado=" + estado.value + "&carpeta_id=" + carpeta.value)
+      .then((response) => response.json())
+      .then((imagenes) => {
+        if (imagenes.detail) {
+          contador.textContent = imagenes.detail;
+          return;
+        }
+
+        cuadricula.textContent = "";
+
+        if (orden.value == "antiguas") {
+          imagenes.reverse();
+        }
+
+        contador.textContent = imagenes.length + " imágenes institucionales";
+
+        if (imagenes.length == 0) {
+          const vacio = document.createElement("p");
+          vacio.classList = "vacio";
+          vacio.textContent = "No hay imágenes aquí todavía.";
+          cuadricula.appendChild(vacio);
+          return;
+        }
+
+        imagenes.forEach((imagen) => {
+          const tarjeta = document.createElement("article");
+          tarjeta.classList = "tarjeta";
+
+          const link = document.createElement("a");
+          link.href = "detalle.html?id=" + imagen.id;
+
+          const foto = document.createElement("img");
+          foto.classList = "foto";
+          foto.src = imagen.url;
+          foto.alt = imagen.titulo;
+
+          const etiqueta = document.createElement("p");
+          etiqueta.classList = "etiqueta";
+          etiqueta.textContent = imagen.categoria;
+
+          const titulo = document.createElement("h2");
+          titulo.textContent = imagen.titulo;
+
+          const etiquetaEstado = document.createElement("p");
+          etiquetaEstado.classList = "etiqueta " + imagen.estado;
+          etiquetaEstado.textContent = imagen.estado;
+
+          const meta = document.createElement("p");
+          meta.classList = "meta";
+
+          const fecha = document.createElement("time");
+          fecha.dateTime = imagen.fecha;
+          fecha.textContent = formatoFecha(imagen.fecha);
+
+          const autor = document.createElement("span");
+          autor.textContent = imagen.autor;
+
+          meta.appendChild(fecha);
+          meta.appendChild(autor);
+          link.appendChild(foto);
+          link.appendChild(etiqueta);
+          if (imagen.estado != "publicada") {
+            link.appendChild(etiquetaEstado);
+          }
+          link.appendChild(titulo);
+          link.appendChild(meta);
+          tarjeta.appendChild(link);
+          cuadricula.appendChild(tarjeta);
+        });
+      })
+      .catch(() => {
+        contador.textContent = "No se pudo conectar con la API";
+      });
+  }
+
+  const chips = document.querySelectorAll(".chip");
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((otro) => {
+        otro.classList = "chip";
+      });
+      chip.classList = "chip activa";
+
+      if (chip.textContent == "Todas") {
+        categoriaActual = "";
+      } else {
+        categoriaActual = chip.textContent;
+      }
+      cargarImagenes();
+    });
+  });
+
+  function cargarCarpetas() {
+    fetch(api + "/carpetas/")
+      .then((response) => response.json())
+      .then((carpetas) => {
+        carpeta.textContent = "";
+
+        const todas = document.createElement("option");
+        todas.value = "0";
+        todas.textContent = "Todas las carpetas";
+        carpeta.appendChild(todas);
+
+        carpetas.forEach((una) => {
+          const opcion = document.createElement("option");
+          opcion.value = una.id;
+          opcion.textContent = una.nombre;
+          carpeta.appendChild(opcion);
+        });
+      });
+  }
+
+  document.getElementById("boton_carpeta").addEventListener("click", () => {
+    const nombre = prompt("Nombre de la nueva carpeta");
+    if (nombre == null || nombre == "") {
+      return;
+    }
+
+    fetch(api + "/carpetas/?admin_id=" + usuario.id, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: nombre }),
+    })
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          alert(respuesta.detail);
+          return;
+        }
+        alert("Carpeta creada: " + respuesta.nombre);
+        cargarCarpetas();
+      });
+  });
+
+  buscar.addEventListener("input", cargarImagenes);
+  orden.addEventListener("change", cargarImagenes);
+  carpeta.addEventListener("change", cargarImagenes);
+  estado.addEventListener("change", cargarImagenes);
+
+  cargarCarpetas();
+  cargarImagenes();
+</script>
+</body>
+</html>

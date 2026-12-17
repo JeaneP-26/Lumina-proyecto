@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestión de usuarios de Lumina: roles, estado y acciones de administración.">
+  <title>Lumina · Usuarios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-lumina.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="app">
+  <aside class="menu">
+    <a href="galeria.html" class="logo"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <nav aria-label="Menú principal">
+      <a href="galeria.html"><img src="assets/iconos/galeria-oscuro.svg" alt="" width="20" height="20"> Galería</a>
+      <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir imagen</a>
+      <a href="usuarios.html" class="activa solo_admin"><img src="assets/iconos/usuarios-fucsia.svg" alt="" width="20" height="20"> Usuarios</a>
+      <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+      <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Cerrar sesión</a>
+    </nav>
+    <p class="info"><strong>Imágenes protegidas</strong> Tus fotos se guardan cifradas en la nube y solo las ve personal de la UIDE.</p>
+  </aside>
+
+  <header class="barra">
+    <button class="boton-menu" aria-label="Abrir menú"><img src="assets/iconos/menu-blanco.svg" alt="" width="18" height="18"></button>
+    <a href="galeria.html" class="logo logo-movil"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <form class="buscador" role="search" action="galeria.html">
+      <img src="assets/iconos/buscar-gris.svg" alt="" width="18" height="18">
+      <input type="search" name="buscar" placeholder="Buscar imágenes por título o descripción..." aria-label="Buscar imágenes">
+    </form>
+    <button class="campana" aria-label="Notificaciones"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"></button>
+    <p class="perfil"><span id="perfil_nombre"></span> <small id="perfil_rol"></small></p>
+    <span class="avatar" id="perfil_avatar"></span>
+  </header>
+
+  <main class="contenido">
+    <header class="encabezado">
+      <h1>Usuarios <small id="contador">Cargando usuarios...</small></h1>
+      <a href="nuevo-usuario.html" class="boton"><img src="assets/iconos/mas-blanco.svg" alt="" width="16" height="16"> Nuevo usuario</a>
+    </header>
+
+    <form class="buscador blanco" role="search" id="form_buscar">
+      <img src="assets/iconos/buscar-gris.svg" alt="" width="18" height="18">
+      <input type="search" id="buscar" placeholder="Buscar por nombre o correo" aria-label="Buscar usuarios">
+    </form>
+
+    <section class="filtros" aria-label="Filtrar por rol">
+      <button class="chip activa">Todos</button>
+      <button class="chip">Administrador</button>
+      <button class="chip">Editor</button>
+      <button class="chip">Visualizador</button>
+    </section>
+
+    <ul class="lista-usuarios" id="lista_usuarios"></ul>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Lumina · Galería Cloud Segura</p>
+    <a href="politica.html">Política de privacidad y uso de imágenes</a>
+  </footer>
+
+  <nav class="nav-movil" aria-label="Menú del celular">
+    <a href="galeria.html"><img src="assets/iconos/galeria-oscuro.svg" alt="" width="20" height="20"> Galería</a>
+    <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir</a>
+    <a href="usuarios.html" class="activa solo_admin"><img src="assets/iconos/usuarios-fucsia.svg" alt="" width="20" height="20"> Usuarios</a>
+    <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+    <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Salir</a>
+  </nav>
+
+<script src="sesion.js"></script>
+<script>
+
+  if (usuario.rol != "Administrador") {
+    window.location.href = "galeria.html";
+  }
+
+  const lista = document.getElementById("lista_usuarios");
+  const contador = document.getElementById("contador");
+  const buscar = document.getElementById("buscar");
+
+
+  let rolActual = "";
+
+
+  function crearBoton(icono, texto) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.ariaLabel = texto;
+    boton.title = texto;
+
+    const imagen = document.createElement("img");
+    imagen.src = "assets/iconos/" + icono;
+    imagen.alt = "";
+    imagen.width = 15;
+    imagen.height = 15;
+
+    boton.appendChild(imagen);
+    return boton;
+  }
+
+
+  function mandarCambio(direccion, metodo, datos, aviso) {
+    const opciones = { method: metodo };
+    if (datos != null) {
+      opciones.headers = { "Content-Type": "application/json" };
+      opciones.body = JSON.stringify(datos);
+    }
+
+    fetch(api + direccion + "?admin_id=" + usuario.id, opciones)
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          alert(respuesta.detail);
+          return;
+        }
+        if (aviso != "") {
+          alert(aviso);
+        }
+        cargarUsuarios();
+      });
+  }
+
+  function cargarUsuarios() {
+    fetch(api + "/usuarios/?admin_id=" + usuario.id + "&rol=" + rolActual + "&buscar=" + buscar.value)
+      .then((response) => response.json())
+      .then((usuarios) => {
+        lista.textContent = "";
+        contador.textContent = usuarios.length + " usuarios registrados";
+
+        usuarios.forEach((persona) => {
+          const tarjeta = document.createElement("li");
+          tarjeta.classList = "usuario";
+
+          const avatar = document.createElement("span");
+          avatar.classList = colorAvatar(persona.rol);
+          avatar.textContent = sacarIniciales(persona.nombre);
+
+          const nombre = document.createElement("h2");
+          nombre.textContent = persona.nombre + " ";
+          const correo = document.createElement("small");
+          correo.textContent = persona.correo;
+          nombre.appendChild(correo);
+
+          const estado = document.createElement("p");
+          if (persona.activo) {
+            estado.classList = "estado";
+            estado.textContent = "● Activo";
+          } else {
+            estado.classList = "estado inactivo";
+            estado.textContent = "● Inactivo";
+          }
+
+
+          const etiqueta = document.createElement("p");
+          etiqueta.textContent = persona.rol;
+          if (persona.rol == "Administrador") {
+            etiqueta.classList = "etiqueta fucsia";
+          } else if (persona.rol == "Editor") {
+            etiqueta.classList = "etiqueta";
+          } else {
+            etiqueta.classList = "etiqueta verde";
+          }
+
+          const acciones = document.createElement("p");
+          acciones.classList = "mini";
+
+          const botonEditar = crearBoton("lapiz-verde.svg", "Cambiar rol de " + persona.nombre);
+          const botonEstado = crearBoton("candado-gris.svg", "Activar o desactivar a " + persona.nombre);
+          const botonClave = crearBoton("candado-verde.svg", "Restablecer contraseña de " + persona.nombre);
+          const botonEliminar = crearBoton("basura-rojo.svg", "Eliminar a " + persona.nombre);
+
+
+          botonEditar.addEventListener("click", () => {
+            const rolNuevo = prompt("Escribe el nuevo rol: Administrador, Editor o Visualizador", persona.rol);
+            if (rolNuevo == null || rolNuevo == "") {
+              return;
+            }
+            mandarCambio("/usuarios/" + persona.id + "/rol", "PATCH", { rol: rolNuevo }, "");
+          });
+
+
+          botonEstado.addEventListener("click", () => {
+            if (persona.id == usuario.id) {
+              alert("No puedes desactivar tu propia cuenta");
+              return;
+            }
+            mandarCambio("/usuarios/" + persona.id + "/estado", "PATCH", null, "");
+          });
+
+
+          botonClave.addEventListener("click", () => {
+            const claveNueva = prompt("Escribe la nueva contraseña de " + persona.nombre + " (mínimo 8 caracteres, con letras y números)");
+            if (claveNueva == null || claveNueva == "") {
+              return;
+            }
+            mandarCambio("/usuarios/" + persona.id + "/clave", "PATCH", { clave: claveNueva }, "Contraseña cambiada. La cuenta quedó desbloqueada.");
+          });
+
+
+          botonEliminar.addEventListener("click", () => {
+            if (persona.id == usuario.id) {
+              alert("No puedes eliminar tu propia cuenta");
+              return;
+            }
+            if (confirm("¿Seguro que quieres eliminar a " + persona.nombre + "?")) {
+              mandarCambio("/usuarios/" + persona.id, "DELETE", null, "");
+            }
+          });
+
+          acciones.appendChild(botonEditar);
+          acciones.appendChild(botonEstado);
+          acciones.appendChild(botonClave);
+          acciones.appendChild(botonEliminar);
+
+          tarjeta.appendChild(avatar);
+          tarjeta.appendChild(nombre);
+          tarjeta.appendChild(estado);
+          tarjeta.appendChild(etiqueta);
+          tarjeta.appendChild(acciones);
+          lista.appendChild(tarjeta);
+        });
+      })
+      .catch(() => {
+        contador.textContent = "No se pudo conectar con la API";
+      });
+  }
+
+
+  const chips = document.querySelectorAll(".chip");
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      chips.forEach((otro) => {
+        otro.classList = "chip";
+      });
+      chip.classList = "chip activa";
+
+      if (chip.textContent == "Todos") {
+        rolActual = "";
+      } else {
+        rolActual = chip.textContent;
+      }
+      cargarUsuarios();
+    });
+  });
+
+  buscar.addEventListener("input", cargarUsuarios);
+
+
+  document.getElementById("form_buscar").addEventListener("submit", (evento) => {
+    evento.preventDefault();
+  });
+
+  cargarUsuarios();
+</script>
+</body>
+</html>

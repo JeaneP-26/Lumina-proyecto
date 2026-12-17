@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle de una imagen de Lumina: datos, responsable y acciones según tu rol.">
+  <title>Lumina · Detalle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo-lumina.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="app">
+  <aside class="menu">
+    <a href="galeria.html" class="logo"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <nav aria-label="Menú principal">
+      <a href="galeria.html" class="activa"><img src="assets/iconos/galeria-fucsia.svg" alt="" width="20" height="20"> Galería</a>
+      <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir imagen</a>
+      <a href="usuarios.html" class="solo_admin"><img src="assets/iconos/usuarios-oscuro.svg" alt="" width="20" height="20"> Usuarios</a>
+      <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+      <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Cerrar sesión</a>
+    </nav>
+    <p class="info"><strong>Imágenes protegidas</strong> Tus fotos se guardan cifradas en la nube y solo las ve personal de la UIDE.</p>
+  </aside>
+
+  <header class="barra">
+    <button class="boton-menu" aria-label="Abrir menú"><img src="assets/iconos/menu-blanco.svg" alt="" width="18" height="18"></button>
+    <a href="galeria.html" class="logo logo-movil"><img src="assets/logo-lumina.png" alt="" width="36" height="42"> Lumina</a>
+    <form class="buscador" role="search" action="galeria.html">
+      <img src="assets/iconos/buscar-gris.svg" alt="" width="18" height="18">
+      <input type="search" name="buscar" placeholder="Buscar imágenes por título o descripción..." aria-label="Buscar imágenes">
+    </form>
+    <button class="campana" aria-label="Notificaciones"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"></button>
+    <p class="perfil"><span id="perfil_nombre"></span> <small id="perfil_rol"></small></p>
+    <span class="avatar" id="perfil_avatar"></span>
+  </header>
+
+  <main class="contenido">
+    <nav class="migas" aria-label="Ruta">
+      <a href="galeria.html" class="volver"><img src="assets/iconos/volver-oscuro.svg" alt="" width="16" height="16"> Volver a la galería</a>
+      <span><a href="galeria.html">Galería</a> › <span id="miga"></span></span>
+    </nav>
+
+    <section class="detalle">
+      <figure>
+        <img class="foto-grande" id="foto" alt="">
+      </figure>
+
+      <article class="panel">
+        <p><span class="etiqueta" id="categoria"></span> <span class="etiqueta" id="estado"></span></p>
+        <h1 id="titulo"></h1>
+        <p class="descripcion" id="descripcion"></p>
+
+        <hr>
+
+        <dl class="datos">
+          <dt>Fecha</dt>
+          <dd id="fecha"></dd>
+          <dt>Carpeta</dt>
+          <dd id="carpeta"></dd>
+          <dt>Subida por</dt>
+          <dd id="subida_por"></dd>
+          <dt>Aprobada por</dt>
+          <dd id="aprobado_por"></dd>
+          <dt>Fecha de aprobación</dt>
+          <dd id="fecha_aprobacion"></dd>
+          <dt>Visibilidad</dt>
+          <dd>Solo usuarios de la UIDE</dd>
+        </dl>
+
+        <hr>
+
+        <p class="responsable">
+          <span class="avatar" id="autor_avatar"></span>
+          <strong id="autor_nombre"></strong>
+          <small id="autor_rol"></small>
+        </p>
+
+        <h2>Acciones <span class="etiqueta fucsia"><img src="assets/iconos/escudo-blanco.svg" alt="" width="12" height="12"> <span id="vista_rol"></span></span></h2>
+
+        <p class="acciones" id="acciones"></p>
+
+        <aside class="permisos">
+          <h3>Qué puede hacer cada rol con esta imagen</h3>
+          <ul>
+            <li><b>Administrador:</b> Puede hacer todo: editar, descargar, ver la autorización, aprobar, ocultar, restaurar y borrar</li>
+            <li><b>Editor:</b> Sube imágenes, edita solo las suyas y descarga</li>
+            <li><b>Visualizador:</b> Ve y descarga</li>
+          </ul>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Lumina · Galería Cloud Segura</p>
+    <a href="politica.html">Política de privacidad y uso de imágenes</a>
+  </footer>
+
+  <nav class="nav-movil" aria-label="Menú del celular">
+    <a href="galeria.html" class="activa"><img src="assets/iconos/galeria-fucsia.svg" alt="" width="20" height="20"> Galería</a>
+    <a href="registro.html" class="solo_editor"><img src="assets/iconos/subir-oscuro.svg" alt="" width="20" height="20"> Subir</a>
+    <a href="usuarios.html" class="solo_admin"><img src="assets/iconos/usuarios-oscuro.svg" alt="" width="20" height="20"> Usuarios</a>
+    <a href="actividad.html" class="solo_admin"><img src="assets/iconos/campana-oscuro.svg" alt="" width="20" height="20"> Actividad</a>
+    <a href="index.html"><img src="assets/iconos/salir-oscuro.svg" alt="" width="20" height="20"> Salir</a>
+  </nav>
+
+<script src="sesion.js"></script>
+<script>
+  const parametros = new URLSearchParams(window.location.search);
+  const id = parametros.get("id");
+
+  const acciones = document.getElementById("acciones");
+
+  document.getElementById("vista_rol").textContent = "Vista: " + usuario.rol;
+
+  function crearBoton(texto, icono, clase) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.classList = clase;
+
+    const imagen = document.createElement("img");
+    imagen.src = "assets/iconos/" + icono;
+    imagen.alt = "";
+    imagen.width = 16;
+    imagen.height = 16;
+
+    const etiqueta = document.createElement("span");
+    etiqueta.textContent = texto;
+
+    boton.appendChild(imagen);
+    boton.appendChild(etiqueta);
+    acciones.appendChild(boton);
+    return boton;
+  }
+
+  function abrirLink(direccion) {
+    fetch(api + direccion)
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          alert(respuesta.detail);
+          return;
+        }
+        window.location.href = respuesta.url;
+      });
+  }
+
+  function cambiarEstado(estado, motivo) {
+    const datos = {
+      admin_id: usuario.id,
+      estado: estado,
+      motivo: motivo,
+    };
+
+    fetch(api + "/imagenes/" + id + "/estado", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+    })
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          alert(respuesta.detail);
+          return;
+        }
+        window.location.reload();
+      });
+  }
+
+  function borrarDefinitivamente() {
+    fetch(api + "/imagenes/" + id + "?admin_id=" + usuario.id, {
+      method: "DELETE",
+    })
+      .then((response) => response.json())
+      .then((respuesta) => {
+        if (respuesta.detail) {
+          alert(respuesta.detail);
+          return;
+        }
+        window.location.href = "galeria.html";
+      });
+  }
+
+  function mostrarBotones(imagen) {
+    const botonDescargar = crearBoton("Descargar", "descargar-fucsia.svg", "boton borde");
+    botonDescargar.addEventListener("click", () => {
+      abrirLink("/imagenes/" + id + "/descargar?usuario_id=" + usuario.id);
+    });
+
+    const esAdmin = usuario.rol == "Administrador";
+    const esSuya = usuario.rol == "Editor" && imagen.usuario_id == usuario.id;
+
+    if (esAdmin || esSuya) {
+      const botonEditar = crearBoton("Editar", "lapiz-blanco.svg", "boton");
+      botonEditar.addEventListener("click", () => {
+        window.location.href = "registro.html?id=" + imagen.id;
+      });
+    }
+
+    if (!esAdmin) {
+      return;
+    }
+
+    if (imagen.tiene_personas) {
+      const botonAutorizacion = crearBoton("Ver autorización", "candado-gris.svg", "boton gris");
+      botonAutorizacion.addEventListener("click", () => {
+        abrirLink("/imagenes/" + id + "/autorizacion?admin_id=" + usuario.id);
+      });
+    }
+
+    if (imagen.estado == "pendiente") {
+      const botonAprobar = crearBoton("Aprobar", "escudo-blanco.svg", "boton");
+      botonAprobar.addEventListener("click", () => {
+        cambiarEstado("publicada", "Aprobada");
+      });
+    }
+
+    if (imagen.estado == "publicada") {
+      const botonOcultar = crearBoton("Ocultar", "alerta-rojo.svg", "boton peligro");
+      botonOcultar.addEventListener("click", () => {
+        const motivo = prompt("¿Por qué se oculta? Por ejemplo, quién pidió el retiro");
+        if (motivo == null || motivo == "") {
+          return;
+        }
+        cambiarEstado("oculta", motivo);
+      });
+    }
+
+    if (imagen.estado == "oculta" || imagen.estado == "papelera") {
+      const botonRestaurar = crearBoton("Restaurar", "volver-oscuro.svg", "boton gris");
+      botonRestaurar.addEventListener("click", () => {
+        cambiarEstado("publicada", "Restaurada");
+      });
+    }
+
+    if (imagen.estado != "papelera") {
+      const botonPapelera = crearBoton("Enviar a la papelera", "basura-rojo.svg", "boton peligro");
+      botonPapelera.addEventListener("click", () => {
+        if (confirm("¿Enviar esta imagen a la papelera? Si nadie la restaura, se borra sola a los 30 días.")) {
+          cambiarEstado("papelera", "");
+        }
+      });
+    }
+
+    if (imagen.estado == "papelera") {
+      const botonBorrar = crearBoton("Borrar definitivamente", "basura-rojo.svg", "boton peligro");
+      botonBorrar.addEventListener("click", () => {
+        if (confirm("¿Borrar esta imagen para siempre? Se borra también de S3 y no se puede deshacer.")) {
+          borrarDefinitivamente();
+        }
+      });
+    }
+  }
+
+  fetch(api + "/imagenes/" + id + "?usuario_id=" + usuario.id)
+    .then((response) => response.json())
+    .then((imagen) => {
+      if (imagen.detail) {
+        document.getElementById("titulo").textContent = imagen.detail;
+        return;
+      }
+
+      document.title = "Lumina · " + imagen.titulo;
+      document.getElementById("foto").src = imagen.url;
+      document.getElementById("foto").alt = imagen.titulo;
+      document.getElementById("miga").textContent = imagen.categoria + " › " + imagen.titulo;
+      document.getElementById("categoria").textContent = imagen.categoria;
+      document.getElementById("estado").textContent = imagen.estado;
+      document.getElementById("estado").classList = "etiqueta " + imagen.estado;
+      document.getElementById("titulo").textContent = imagen.titulo;
+      document.getElementById("descripcion").textContent = imagen.descripcion;
+      document.getElementById("fecha").textContent = formatoFecha(imagen.fecha);
+      document.getElementById("subida_por").textContent = imagen.autor;
+
+      if (imagen.carpeta != "") {
+        document.getElementById("carpeta").textContent = imagen.carpeta;
+      } else {
+        document.getElementById("carpeta").textContent = "Sin carpeta";
+      }
+
+      if (imagen.aprobado_por != "") {
+        document.getElementById("aprobado_por").textContent = imagen.aprobado_por;
+        document.getElementById("fecha_aprobacion").textContent = formatoFecha(imagen.fecha_aprobacion);
+      } else {
+        document.getElementById("aprobado_por").textContent = "Todavía no se aprueba";
+        document.getElementById("fecha_aprobacion").textContent = "-";
+      }
+
+      document.getElementById("autor_avatar").textContent = sacarIniciales(imagen.autor);
+      document.getElementById("autor_avatar").classList = colorAvatar(imagen.rol_autor);
+      document.getElementById("autor_nombre").textContent = imagen.autor;
+      document.getElementById("autor_rol").textContent = imagen.rol_autor + " · subió la imagen";
+
+      mostrarBotones(imagen);
+    });
+</script>
+</body>
+</html>
